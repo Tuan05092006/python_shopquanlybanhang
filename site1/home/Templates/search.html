@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Tìm kiếm - My Shop{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Search Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Tìm kiếm sản phẩm</h1>
+        <p class="text-gray-500">Khám phá bộ sưu tập thời trang và phụ kiện mới nhất</p>
+    </div>
+    
+    <!-- Search Box -->
+    <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl shadow-lg border border-gray-100 mb-16 transform -translate-y-4">
+        <form action="{% url 'search' %}" method="GET" class="flex flex-col md:flex-row gap-2">
+            <div class="relative flex-grow">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                    <i class="fas fa-search text-lg"></i>
+                </span>
+                <input type="text" name="q" value="{{ query }}" placeholder="Nhập tên sản phẩm, danh mục (ví dụ: Áo, Quần, Túi...)" class="w-full pl-12 pr-4 py-4 rounded-xl bg-transparent focus:bg-gray-50 focus:outline-none text-gray-700 placeholder-gray-400 text-lg">
+            </div>
+            <button type="submit" class="bg-teal-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-teal-700 transition shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                <span>Tìm kiếm</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Results Info -->
+    <div class="mb-8 flex flex-col md:flex-row justify-between items-end border-b border-gray-100 pb-4">
+        <div>
+            {% if query %}
+            <h2 class="text-2xl font-bold text-gray-800">Kết quả cho "<span class="text-teal-600">{{ query }}</span>"</h2>
+            {% else %}
+            <h2 class="text-2xl font-bold text-gray-800">Nhập từ khóa để tìm kiếm</h2>
+            {% endif %}
+        </div>
+        <span class="text-gray-500 font-medium bg-gray-100 px-3 py-1 rounded-full text-sm mt-2 md:mt-0">
+            {{ count }} sản phẩm được tìm thấy
+        </span>
+    </div>
+
+    {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {% for product in products %}
+        <div class="group">
+            <!-- Card Image -->
+            <div class="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-4 shadow-md border border-gray-100">
+                <a href="{% url 'product' product.id %}" class="block w-full h-full">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 contrast-110 saturate-110">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                        <i class="fas fa-image text-4xl opacity-50"></i>
+                    </div>
+                    {% endif %}
+                </a>
+                
+                <!-- Quick Action -->
+                <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn w-full bg-white text-gray-900 font-bold py-3 rounded-lg shadow-lg hover:bg-teal-600 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fas fa-shopping-bag"></i> Thêm vào giỏ
+                    </a>
+                </div>
+                
+                <!-- Wishlist Button -->
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-white transition shadow-sm opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 duration-300">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- Card Info -->
+            <div>
+                <div class="text-xs text-gray-500 mb-1">{{ product.category }}</div>
+                <h3 class="font-bold text-gray-800 mb-1 truncate group-hover:text-teal-600 transition">
+                    <a href="{% url 'product' product.id %}">{{ product.name }}</a>
+                </h3>
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-teal-600">{{ product.formatted_price }} đ</span>
+                    <div class="flex text-yellow-400 text-xs">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        {% if query %}
+        <div class="text-center py-20 bg-white rounded-2xl border border-dashed border-gray-300">
+            <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-300">
+                <i class="fas fa-search text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Không tìm thấy sản phẩm nào</h3>
+            <p class="text-gray-500 mb-8 max-w-md mx-auto">Rất tiếc, chúng tôi không tìm thấy sản phẩm nào phù hợp với từ khóa "<strong>{{ query }}</strong>".</p>
+            <a href="{% url 'home' %}" class="inline-flex items-center gap-2 text-teal-600 font-bold hover:underline">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+        {% else %}
+        <!-- Empty State Initial -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-teal-50 p-6 rounded-xl text-center hover:shadow-md transition cursor-pointer" onclick="document.querySelector('input[name=q]').value='Áo'; document.forms[0].submit();">
+                <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4 text-teal-600">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h3 class="font-bold text-gray-800">Thời trang nam/nữ</h3>
+                <p class="text-sm text-gray-500 mt-1">Áo thun, Sơ mi, Váy...</p>
+            </div>
+            <div class="bg-purple-50 p-6 rounded-xl text-center hover:shadow-md transition cursor-pointer" onclick="document.querySelector('input[name=q]').value='Phụ kiện'; document.forms[0].submit();">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600">
+                    <i class="fas fa-glasses"></i>
+                </div>
+                <h3 class="font-bold text-gray-800">Phụ kiện</h3>
+                <p class="text-sm text-gray-500 mt-1">Kính, Đồng hồ, Túi...</p>
+            </div>
+            <div class="bg-orange-50 p-6 rounded-xl text-center hover:shadow-md transition cursor-pointer" onclick="document.querySelector('input[name=q]').value='Giày'; document.forms[0].submit();">
+                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-orange-600">
+                    <i class="fas fa-shoe-prints"></i>
+                </div>
+                <h3 class="font-bold text-gray-800">Giày dép</h3>
+                <p class="text-sm text-gray-500 mt-1">Sneaker, Cao gót...</p>
+            </div>
+        </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

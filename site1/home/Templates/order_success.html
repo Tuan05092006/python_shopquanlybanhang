@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Đặt hàng thành công - My Shop{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto text-center py-12">
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-check text-4xl text-green-600"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Đặt hàng thành công!</h1>
+        <p class="text-gray-600 mb-8">Cảm ơn bạn đã mua hàng. Mã đơn hàng của bạn là <span class="font-bold text-gray-900">#{{ order.id }}</span>.</p>
+        
+        <div class="bg-gray-50 p-6 rounded-lg text-left mb-8">
+            <h3 class="font-bold text-gray-800 mb-4 border-b pb-2">Thông tin đơn hàng</h3>
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Người nhận:</span>
+                    <span class="font-medium">{{ order.name }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Số điện thoại:</span>
+                    <span class="font-medium">{{ order.phone }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Địa chỉ:</span>
+                    <span class="font-medium">{{ order.address }}</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t mt-2">
+                    <span class="text-gray-800 font-bold">Tổng tiền:</span>
+                    <span class="text-teal-600 font-bold text-lg">{{ order.formatted_price }} đ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-4 justify-center">
+            <a href="{% url 'home' %}" class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-bold hover:bg-gray-200 transition">
+                Về trang chủ
+            </a>
+            <a href="{% url 'category' %}" class="bg-teal-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-teal-700 transition shadow-lg shadow-teal-200">
+                Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

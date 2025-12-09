@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - My Shop{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 mb-12">
+    <div class="flex flex-col md:flex-row gap-12">
+        <!-- Product Images -->
+        <div class="md:w-1/2">
+            <div class="bg-gray-100 rounded-xl overflow-hidden mb-4 aspect-[3/4] relative group shadow-lg border border-gray-100">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover contrast-110 saturate-110">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">No Image</div>
+                {% endif %}
+                <button class="absolute top-4 right-4 bg-white p-2 rounded-full shadow text-gray-400 hover:text-red-500 transition">
+                    <i class="far fa-heart text-xl"></i>
+                </button>
+            </div>
+            <!-- Thumbnails (Placeholder) -->
+            <!-- <div class="grid grid-cols-4 gap-4"> ... </div> -->
+
+        </div>
+
+        <!-- Product Info -->
+        <div class="md:w-1/2">
+            <div class="mb-2">
+                <span class="bg-teal-100 text-teal-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">New Arrival</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ product.name }}</h1>
+            
+            <div class="flex items-center mb-6">
+                <div class="flex text-yellow-400 text-sm mr-2">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= product.rating %}
+                            <i class="fas fa-star"></i>
+                        {% else %}
+                            <i class="far fa-star"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <span class="text-gray-500 text-sm">(128 đánh giá)</span>
+            </div>
+
+            <div class="text-3xl font-bold text-teal-600 mb-6">{{ product.formatted_price }} đ <span class="text-gray-400 text-lg font-normal line-through ml-2"></span></div>
+
+            <p class="text-gray-600 mb-8 leading-relaxed">
+                {{ product.description }}
+            </p>
+
+            <!-- Options -->
+            <div class="mb-6">
+                <h4 class="font-bold text-gray-800 mb-3">Kích thước</h4>
+                <div class="flex gap-3" id="size-selector">
+                    <button type="button" class="size-btn w-10 h-10 rounded-lg border border-gray-300 text-gray-600 hover:border-teal-600 hover:text-teal-600 font-bold transition focus:outline-none" data-size="S">S</button>
+                    <button type="button" class="size-btn w-10 h-10 rounded-lg border-2 border-teal-600 text-teal-600 font-bold transition focus:outline-none" data-size="M">M</button>
+                    <button type="button" class="size-btn w-10 h-10 rounded-lg border border-gray-300 text-gray-600 hover:border-teal-600 hover:text-teal-600 font-bold transition focus:outline-none" data-size="L">L</button>
+                    <button type="button" class="size-btn w-10 h-10 rounded-lg border border-gray-300 text-gray-600 hover:border-teal-600 hover:text-teal-600 font-bold transition focus:outline-none" data-size="XL">XL</button>
+                </div>
+                <input type="hidden" id="selected-size" value="M">
+            </div>
+
+            <div class="flex gap-4 mb-8">
+                <div class="flex items-center border border-gray-300 rounded-lg">
+                    <button id="decrease-qty" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-l-lg transition">-</button>
+                    <input type="number" id="quantity-input" value="1" min="1" class="w-12 text-center border-none focus:ring-0 font-bold text-gray-800 appearance-none bg-transparent">
+                    <button id="increase-qty" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-r-lg transition">+</button>
+                </div>
+                <a href="{% url 'add_to_cart' product.id %}?size=M&quantity=1" id="add-to-cart-detail" class="add-to-cart-btn flex-1 bg-teal-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-teal-700 transition shadow-lg shadow-teal-200 text-center flex items-center justify-center">
+                    <i class="fas fa-cart-plus mr-2"></i> Thêm vào giỏ
+                </a>
+            </div>
+
+            <div class="border-t border-gray-100 pt-6 space-y-3 text-sm text-gray-600">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-truck text-teal-500 w-5"></i> Miễn phí vận chuyển toàn quốc
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-undo text-teal-500 w-5"></i> Đổi trả trong vòng 30 ngày
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-shield-alt text-teal-500 w-5"></i> Bảo hành chính hãng 12 tháng
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Products -->
+<div class="mt-16">
+    <h2 class="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-2">
+        <i class="fas fa-layer-group text-teal-600"></i> Sản phẩm liên quan
+    </h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {% for p in related_products %}
+        <div class="group">
+            <div class="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-3">
+                <a href="{% url 'product' p.id %}" class="block w-full h-full">
+                    {% if p.image %}
+                    <img src="{{ p.image.url }}" alt="{{ p.name }}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">No Image</div>
+                    {% endif %}
+                </a>
+                <div class="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <a href="{% url 'add_to_cart' p.id %}" class="add-to-cart-btn w-full bg-white/90 backdrop-blur text-gray-900 text-sm font-bold py-2 rounded shadow hover:bg-teal-600 hover:text-white transition flex items-center justify-center">
+                        Thêm vào giỏ
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900 text-sm mb-1 truncate group-hover:text-teal-600 transition-colors">
+                    <a href="{% url 'product' p.id %}">{{ p.name }}</a>
+                </h3>
+                <p class="text-gray-900 font-bold text-sm">{{ p.formatted_price }} đ</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        const sizeInput = document.getElementById('selected-size');
+        const qtyInput = document.getElementById('quantity-input');
+        const decreaseBtn = document.getElementById('decrease-qty');
+        const increaseBtn = document.getElementById('increase-qty');
+        const addToCartBtn = document.getElementById('add-to-cart-detail');
+        
+        if (addToCartBtn) {
+            const baseUrl = addToCartBtn.getAttribute('href').split('?')[0];
+
+            function updateUrl() {
+                const size = sizeInput.value;
+                const qty = qtyInput.value;
+                addToCartBtn.setAttribute('href', `${baseUrl}?size=${size}&quantity=${qty}`);
+            }
+
+            // Size Selection
+            sizeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Reset all
+                    sizeBtns.forEach(b => {
+                        b.classList.remove('border-2', 'border-teal-600', 'text-teal-600');
+                        b.classList.add('border', 'border-gray-300', 'text-gray-600');
+                    });
+                    // Activate clicked
+                    this.classList.remove('border', 'border-gray-300', 'text-gray-600');
+                    this.classList.add('border-2', 'border-teal-600', 'text-teal-600');
+                    
+                    sizeInput.value = this.dataset.size;
+                    updateUrl();
+                });
+            });
+
+            // Quantity Logic
+            decreaseBtn.addEventListener('click', () => {
+                let val = parseInt(qtyInput.value);
+                if (val > 1) {
+                    qtyInput.value = val - 1;
+                    updateUrl();
+                }
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                let val = parseInt(qtyInput.value);
+                qtyInput.value = val + 1;
+                updateUrl();
+            });
+
+            qtyInput.addEventListener('change', () => {
+                if (qtyInput.value < 1) qtyInput.value = 1;
+                updateUrl();
+            });
+            
+            // Initialize URL
+            updateUrl();
+        }
+    });
+</script>
+{% endblock %}

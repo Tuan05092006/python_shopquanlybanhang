@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Trang chủ - My Shop{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-gradient-to-r from-teal-600 to-emerald-800 rounded-3xl p-8 md:p-20 text-white mb-16 flex flex-col md:flex-row items-center justify-between relative overflow-hidden shadow-2xl">
+    <div class="relative z-10 md:w-1/2 space-y-6">
+        <span class="bg-white/20 backdrop-blur-sm text-teal-50 px-4 py-1 rounded-full text-sm font-semibold uppercase tracking-wider border border-white/10">Bộ sưu tập mùa hè 2025</span>
+        <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight">
+            Phong cách <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-300">Thời thượng</span>
+        </h1>
+        <p class="text-lg md:text-xl text-teal-100 max-w-lg leading-relaxed">
+            Khám phá những xu hướng thời trang mới nhất. Chất lượng đỉnh cao, thiết kế độc bản dành riêng cho bạn.
+        </p>
+        <div class="flex gap-4 pt-4">
+            <a href="{% url 'category' %}" class="bg-white text-teal-700 px-8 py-4 rounded-full font-bold hover:bg-teal-50 transition transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center gap-2">
+                Mua ngay <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#" class="bg-transparent border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition flex items-center gap-2">
+                Xem Video <i class="fas fa-play-circle"></i>
+            </a>
+        </div>
+    </div>
+    <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center relative z-10">
+        <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-tr from-teal-500 to-purple-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+            <div class="w-80 h-80 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-2xl relative z-10">
+                <i class="fas fa-shopping-bag text-9xl text-white drop-shadow-lg transform -rotate-12 hover:rotate-0 transition duration-500"></i>
+            </div>
+            <!-- Floating Elements -->
+            <div class="absolute -top-4 -right-4 bg-white p-4 rounded-2xl shadow-xl animate-bounce">
+                <span class="font-bold text-teal-600 text-xl">50%</span>
+                <span class="text-xs text-gray-500 block">OFF</span>
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white p-3 rounded-2xl shadow-xl animate-bounce animation-delay-1000">
+                <div class="flex text-yellow-400 text-xs">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="text-xs text-gray-500 font-bold block mt-1">Best Quality</span>
+            </div>
+        </div>
+    </div>
+    <!-- Decorative Circles -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-teal-400 rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-blob"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-400 rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+</div>
+
+<!-- Features -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 flex items-start gap-4">
+        <div class="bg-teal-100 p-3 rounded-lg text-teal-600">
+            <i class="fas fa-truck text-2xl"></i>
+        </div>
+        <div>
+            <h3 class="font-bold text-lg mb-1">Miễn phí vận chuyển</h3>
+            <p class="text-gray-500 text-sm">Cho đơn hàng trên 500k</p>
+        </div>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 flex items-start gap-4">
+        <div class="bg-teal-100 p-3 rounded-lg text-teal-600">
+            <i class="fas fa-shield-alt text-2xl"></i>
+        </div>
+        <div>
+            <h3 class="font-bold text-lg mb-1">Bảo hành trọn đời</h3>
+            <p class="text-gray-500 text-sm">Cam kết chất lượng 100%</p>
+        </div>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 flex items-start gap-4">
+        <div class="bg-teal-100 p-3 rounded-lg text-teal-600">
+            <i class="fas fa-headset text-2xl"></i>
+        </div>
+        <div>
+            <h3 class="font-bold text-lg mb-1">Hỗ trợ 24/7</h3>
+            <p class="text-gray-500 text-sm">Luôn sẵn sàng giải đáp</p>
+        </div>
+    </div>
+</div>
+
+<!-- Trending Section -->
+<div class="mb-16">
+    <div class="text-center mb-12">
+        <span class="text-teal-600 font-bold uppercase tracking-wider text-sm">Xu hướng</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Sản phẩm nổi bật</h2>
+        <div class="w-20 h-1 bg-teal-600 mx-auto mt-4 rounded-full"></div>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {% for product in trending_products %}
+        <div class="group">
+            <div class="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-3 shadow-md border border-gray-100">
+                <a href="{% url 'product' product.id %}" class="block w-full h-full">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 contrast-110 saturate-110">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">No Image</div>
+                    {% endif %}
+                </a>
+                
+                <!-- Badges -->
+                <div class="absolute top-3 left-3 flex flex-col gap-2">
+                    <span class="bg-white/90 backdrop-blur text-gray-900 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-sm">Hot</span>
+                    {% if forloop.counter|divisibleby:3 %}
+                    <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-sm">-20%</span>
+                    {% endif %}
+                </div>
+
+                <!-- Quick Add -->
+                <div class="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn w-full bg-white/90 backdrop-blur text-gray-900 text-sm font-bold py-2 rounded shadow hover:bg-teal-600 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fas fa-shopping-bag"></i> Thêm
+                    </a>
+                </div>
+            </div>
+            <div>
+                <p class="text-xs text-gray-500 mb-1">{{ product.category }}</p>
+                <h3 class="font-semibold text-gray-900 text-base mb-1 truncate group-hover:text-teal-600 transition-colors">
+                    <a href="{% url 'product' product.id %}">{{ product.name }}</a>
+                </h3>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-900 font-bold">{{ product.formatted_price }} đ</span>
+                    <div class="flex text-yellow-400 text-xs gap-0.5">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Promotional Banner -->
+<div class="relative rounded-2xl overflow-hidden mb-16 h-64 md:h-80 group">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Promotion" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-center p-6">
+        <span class="text-yellow-400 font-bold tracking-widest uppercase mb-2">Khuyến mãi đặc biệt</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Giảm giá lên đến 70%</h2>
+        <p class="text-gray-200 mb-6 max-w-lg">Cơ hội sở hữu những món đồ thời trang cao cấp với mức giá không thể tin được. Chỉ trong tuần này!</p>
+        <a href="{% url 'category' %}" class="bg-white text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-teal-600 hover:text-white transition">Mua ngay</a>
+    </div>
+</div>
+
+<!-- Category Sections -->
+{% for category_data in categories_with_products %}
+<div class="mb-16">
+    <div class="flex justify-between items-end mb-8 border-b border-gray-100 pb-4">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
+                <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+                {{ category_data.name }}
+            </h2>
+        </div>
+        <a href="{% url 'category' %}?category={{ category_data.name }}" class="text-gray-500 font-medium hover:text-teal-600 flex items-center gap-2 group transition">
+            Xem tất cả <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition"></i>
+        </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        {% for product in category_data.products %}
+        <div class="group">
+            <!-- Card Image -->
+            <div class="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-4 shadow-md border border-gray-100">
+                <a href="{% url 'product' product.id %}" class="block w-full h-full">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 contrast-110 saturate-110">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                        <i class="fas fa-image text-4xl opacity-50"></i>
+                    </div>
+                    {% endif %}
+                </a>
+                
+                <!-- Badges -->
+                {% if forloop.counter <= 2 %}
+                <div class="absolute top-3 left-3">
+                    <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-sm">Hot</span>
+                </div>
+                {% endif %}
+
+                <!-- Quick Action -->
+                <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn w-full bg-white text-gray-900 font-bold py-3 rounded-lg shadow-lg hover:bg-teal-600 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fas fa-shopping-bag"></i> Thêm vào giỏ
+                    </a>
+                </div>
+                
+                <!-- Wishlist Button (Top Right) -->
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-white transition shadow-sm opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 duration-300">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- Card Info -->
+            <div>
+                <div class="text-xs text-gray-500 mb-1">{{ category_data.name }}</div>
+                <h3 class="font-semibold text-gray-900 text-base mb-1 truncate group-hover:text-teal-600 transition-colors">
+                    <a href="{% url 'product' product.id %}">{{ product.name }}</a>
+                </h3>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-900 font-bold">{{ product.formatted_price }} đ</span>
+                    <div class="flex text-yellow-400 text-xs gap-0.5">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+
+<!-- Newsletter Section -->
+<div class="bg-teal-50 rounded-2xl p-8 md:p-16 text-center mb-16 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+        <div class="absolute top-10 left-10 w-20 h-20 bg-teal-500 rounded-full blur-xl"></div>
+        <div class="absolute bottom-10 right-10 w-32 h-32 bg-orange-400 rounded-full blur-xl"></div>
+    </div>
+    <div class="relative z-10 max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Đăng ký nhận tin</h2>
+        <p class="text-gray-600 mb-8">Nhận thông báo về các sản phẩm mới nhất, tin tức thời trang và các ưu đãi độc quyền chỉ dành cho thành viên.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+            <input type="email" placeholder="Nhập địa chỉ email của bạn" class="flex-grow px-6 py-4 rounded-full border border-gray-200 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
+            <button class="bg-teal-600 text-white px-8 py-4 rounded-full font-bold hover:bg-teal-700 transition shadow-lg hover:shadow-xl">Đăng ký</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

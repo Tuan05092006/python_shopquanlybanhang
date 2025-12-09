@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Danh mục - My Shop{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row gap-8">
+    <!-- Sidebar Filters -->
+    <aside class="w-full md:w-1/4">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 sticky top-24">
+            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                <i class="fas fa-filter text-teal-600"></i> Bộ lọc
+            </h3>
+            
+            <div class="mb-6">
+                <h4 class="font-medium mb-2 text-sm text-gray-500 uppercase">Danh mục</h4>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{% url 'category' %}" class="flex justify-between {% if not current_category %}text-teal-600 font-bold{% else %}text-gray-600 hover:text-teal-600{% endif %}">
+                            Tất cả
+                        </a>
+                    </li>
+                    {% for cat in categories %}
+                    <li>
+                        <a href="?category={{ cat }}" class="flex justify-between {% if current_category == cat %}text-teal-600 font-bold{% else %}text-gray-600 hover:text-teal-600{% endif %}">
+                            {{ cat }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <form method="GET" action="{% url 'category' %}">
+                {% if current_category %}
+                <input type="hidden" name="category" value="{{ current_category }}">
+                {% endif %}
+                
+                <div class="mb-6">
+                    <h4 class="font-medium mb-2 text-sm text-gray-500 uppercase">Khoảng giá</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="price_range" value="all" class="text-teal-600 focus:ring-teal-500" checked>
+                            <span class="text-gray-600 text-sm">Tất cả</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="max_price" value="500000" class="text-teal-600 focus:ring-teal-500">
+                            <span class="text-gray-600 text-sm">Dưới 500k</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="min_price" value="500000" class="text-teal-600 focus:ring-teal-500">
+                            <span class="text-gray-600 text-sm">Trên 500k</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">Áp dụng</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <div class="w-full md:w-3/4">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">
+                {% if current_category %}{{ current_category }}{% else %}Tất cả sản phẩm{% endif %}
+            </h1>
+            <div class="flex items-center gap-2">
+                <span class="text-gray-500 text-sm">Sắp xếp:</span>
+                <form id="sortForm" method="GET">
+                    {% if current_category %}
+                    <input type="hidden" name="category" value="{{ current_category }}">
+                    {% endif %}
+                    <select name="sort" onchange="document.getElementById('sortForm').submit()" class="border-gray-300 border rounded-md text-sm focus:ring-teal-500 focus:border-teal-500 p-1">
+                        <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Mới nhất</option>
+                        <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Giá tăng dần</option>
+                        <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Giá giảm dần</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for product in products %}
+            <div class="group">
+                <div class="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-3">
+                    <a href="{% url 'product' product.id %}" class="block w-full h-full">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">No Image</div>
+                        {% endif %}
+                    </a>
+                    
+                    <!-- Wishlist -->
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-white transition shadow-sm opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 duration-300">
+                        <i class="far fa-heart"></i>
+                    </button>
+
+                    <!-- Quick Add -->
+                    <div class="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn w-full bg-white/90 backdrop-blur text-gray-900 text-sm font-bold py-2 rounded shadow hover:bg-teal-600 hover:text-white transition flex items-center justify-center">
+                            Thêm vào giỏ
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 mb-1">{{ product.category }}</p>
+                    <h3 class="font-semibold text-gray-900 text-base mb-1 truncate group-hover:text-teal-600 transition-colors">
+                        <a href="{% url 'product' product.id %}">{{ product.name }}</a>
+                    </h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-900 font-bold">{{ product.formatted_price }} đ</span>
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if products.has_other_pages %}
+        <div class="mt-8 flex justify-center">
+            <nav class="flex space-x-2">
+                {% if products.has_previous %}
+                <a href="?page={{ products.previous_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if min_price %}&min_price={{ min_price }}{% endif %}{% if max_price %}&max_price={{ max_price }}{% endif %}" class="px-3 py-2 rounded-md bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-chevron-left"></i></a>
+                {% endif %}
+
+                {% for i in products.paginator.page_range %}
+                    {% if products.number == i %}
+                    <span class="px-3 py-2 rounded-md bg-teal-600 text-white font-medium">{{ i }}</span>
+                    {% else %}
+                    <a href="?page={{ i }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if min_price %}&min_price={{ min_price }}{% endif %}{% if max_price %}&max_price={{ max_price }}{% endif %}" class="px-3 py-2 rounded-md bg-gray-100 text-gray-600 hover:bg-gray-200">{{ i }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if products.has_next %}
+                <a href="?page={{ products.next_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if min_price %}&min_price={{ min_price }}{% endif %}{% if max_price %}&max_price={{ max_price }}{% endif %}" class="px-3 py-2 rounded-md bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-chevron-right"></i></a>
+                {% endif %}
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
